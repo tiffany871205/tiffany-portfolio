@@ -85,6 +85,17 @@ function Projects() {
     <section className="content-section timeline-section"><div className="section-wrap"><p className="eyebrow">04 / PERSONAL PROJECT</p><h2>Italy Travel <em>Planning.</em></h2><p className="section-lead">獨立規劃羅馬、佛羅倫斯、比薩與梵蒂岡行程，整合跨城市交通、景點預約、住宿、每日安排、票券與預算。</p></div></section></>
 }
 
+
+function MarketingExecution() {
+  return <><PageIntro eyebrow="PROJECT · MARKETING EXECUTION" title={<>華語學習社團<br /><em>行銷企劃與執行。</em></>} subtitle="勞動部移工數位學習計畫｜從月度內容規劃、社群功能設定到專欄文章企劃，呈現行銷專案的規劃與執行經驗。" />
+    <section className="content-section section-wrap marketing-project" id="campaign"><p className="eyebrow">01 / PLANNING & EXECUTION</p><h2>行銷規劃與<em>執行成果</em></h2><p className="section-lead">依據專案目標與受眾需求，規劃社群內容、互動功能及知識型文章，並與客戶定期檢視成效、討論後續方向。</p>
+      <div className="marketing-overview"><article><h3>月規劃呈現</h3><p>彙整當月執行成果，依據成效與客戶需求提出下個月內容主題、活動及廣告方向，於定期會議中討論確認。</p><div className="marketing-image-placeholder">月規劃原始截圖待置入｜單張放大呈現</div></article>
+      <article><h3>社群平台功能設定</h3><p>規劃社群平台互動功能與訊息回覆設定，協助品牌維持社群溝通及使用者互動。</p><div className="marketing-image-pair"><div className="marketing-image-placeholder">功能設定截圖 01 待置入</div><div className="marketing-image-placeholder">功能設定截圖 02 待置入｜客戶識別資訊需遮蔽</div></div></article></div>
+      <article className="marketing-column"><div><p className="eyebrow">CONTENT PLANNING</p><h3>專欄文章｜鞋墊比一比</h3><p>透過資料蒐集、產品資訊整理與比較，將較複雜的差異轉化為易於理解的內容，協助讀者掌握選購重點。</p></div><div className="marketing-image-placeholder article-placeholder">「鞋墊比一比」原始文章截圖待置入｜單張呈現</div></article>
+      <div className="info-grid"><article><h3>內容企劃</h3><p>社群貼文文案、每月行銷計畫、專欄文章與圖片需求規劃。</p></article><article><h3>社群工具</h3><p>LINE 官方帳號圖文選單與關鍵字設定、Facebook Messenger 自動回覆。</p></article><article><h3>客戶溝通與成效檢討</h3><p>每月與客戶檢視執行成果及數據，提出優化建議，討論並確認下個月執行方向。</p></article></div>
+    </section></>
+}
+
 function CreativeWorks() {
   return <><PageIntro eyebrow="SELECTED WORK · CREATIVE" title={<>Design is another<br /><em>way to think.</em></>} subtitle="設計是我最初累積的專業，也持續影響我整理資訊、傳達想法與觀察使用者的方式。" /><section className="content-section section-wrap"><div className="info-grid"><article><h3>Graphic Design</h3><p>平面視覺、品牌延伸、海報與活動宣傳素材。</p></article><article><h3>Social Media</h3><p>社群貼文、圖文內容、數位宣傳素材。</p></article><article><h3>Illustration & Personal Works</h3><p>插畫、貼圖與個人創作。</p></article><article><h3>Other Explorations</h3><p>攝影、3D、印刷與服裝排版等不同形式的嘗試。</p></article></div><p className="section-note">作品集將以精選案例呈現，待整理原始作品與可公開素材後再補上實際圖片。</p></section></>
 }
@@ -111,7 +122,7 @@ function AppLayout() {
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'light')
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('portfolio-theme', theme) }, [theme])
   return <div className="site-shell"><Header theme={theme} onToggle={() => setTheme(theme === 'light' ? 'dark' : 'light')} /><main><Routes>
-    <Route path="/" element={<Home />} /><Route path="/about" element={<About />} /><Route path="/projects" element={<Projects />} />
+    <Route path="/" element={<Home />} /><Route path="/about" element={<About />} /><Route path="/projects" element={<Projects />} /><Route path="/projects/marketing-execution" element={<MarketingExecution />} />
     <Route path="/creative-works" element={<CreativeWorks />} /><Route path="/skills" element={<Skills />} /><Route path="/contact" element={<Contact />} />
     <Route path="*" element={<Home />} />
   </Routes></main><Footer /></div>
