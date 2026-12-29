@@ -59,10 +59,10 @@ export const creativeGroups = [
     ['插畫 01', '/平面相關/保險/IMG_0324.PNG'], ['插畫 02', '/平面相關/保險/IMG_0534.PNG'], ['插畫 03', '/平面相關/保險/IMG_0900.PNG'], ['插畫 04', '/平面相關/保險/IMG_0904.PNG'], ['插畫 05', '/平面相關/保險/IMG_6538.PNG'], ['插畫 06', '/平面相關/保險/有氧.PNG'], ['插畫 07', '/平面相關/保險/D155C63F-492B-4CA1-9B6C-717560394034.png'],
   ] },
   { id: 'personal-digital-art', category: 'illustration', title: '個人數位繪圖', description: '收錄個人數位繪畫與主題創作，包含人物、角色、生活題材及不同形式的繪圖練習，呈現個人創作風格與繪畫探索。', images: [
-    ['Sia', '/繪圖/IMG_0892.PNG'], ['Shawn Mendes', '/繪圖/IMG_0910.jpg'], ['eye', '/繪圖/IMG_0911.PNG'], ['IMG_0915', '/繪圖/IMG_0915.PNG'], ['IMG_1404', '/繪圖/IMG_1404.PNG'], ['IMG_1405', '/繪圖/IMG_1405.PNG'], ['IMG_1548', '/繪圖/IMG_1548.PNG'], ['IMG_1549', '/繪圖/IMG_1549.PNG'], ['Luna', '/繪圖/Luna.PNG'],
+    ['Sia', '/繪圖/IMG_0892.PNG'], ['Shawn Mendes', '/繪圖/IMG_0910.jpg'], ['eye', '/繪圖/IMG_0911.PNG'], ['01', '/繪圖/IMG_0915.PNG'], ['02', '/繪圖/IMG_1404.PNG'], ['03', '/繪圖/IMG_1405.PNG'], ['04', '/繪圖/IMG_1548.PNG'], ['05', '/繪圖/IMG_1549.PNG'], ['Luna', '/繪圖/Luna.PNG'],
     ['角色設定', '/繪圖/未命名的作品(2).PNG'], ['角色設定02', '/繪圖/未命名的作品.PNG'],
     ['場地圭介', '/繪圖/未命名的作品(4).PNG'], ['我們', '/繪圖/未命名的作品(5).PNG'], ['安妮亞', '/繪圖/未命名的作品(6).PNG'], ['鵝肉麵生日圖', '/繪圖/未命名的作品(7).PNG'], ['Henry & Luna', '/繪圖/未命名的作品(9).PNG'], ['襪子', '/繪圖/未命名的作品(12).PNG'], ['萬聖節', '/繪圖/未命名的作品(15).PNG'], ['派蒙', '/繪圖/未命名的作品(16).PNG'],
-    ['01', '/繪圖/未命名的作品(1).PNG'], ['02', '/繪圖/未命名的作品(3).PNG'], ['03', '/繪圖/未命名的作品(8).PNG'], ['04', '/繪圖/未命名的作品(11).PNG'], ['05', '/繪圖/未命名的作品(13).PNG'], ['06', '/繪圖/未命名的作品(14).PNG'], ['07', '/繪圖/未命名的作品 26.png'],
+    ['06', '/繪圖/未命名的作品(1).PNG'], ['07', '/繪圖/未命名的作品(3).PNG'], ['08', '/繪圖/未命名的作品(8).PNG'], ['09', '/繪圖/未命名的作品(11).PNG'], ['10', '/繪圖/未命名的作品(13).PNG'], ['11', '/繪圖/未命名的作品(14).PNG'], ['12', '/繪圖/未命名的作品 26.png'],
     ['短吻鱷', '/繪圖/A01A2172-641D-445D-965B-33113CAFE953.png'],
     ['一坨Luna', '/繪圖/0126805A-0D46-451E-8D83-5FCC43B793F6.JPG'],
     ['手機殼設計', '/繪圖/手機殼大小.png'],
@@ -138,5 +138,11 @@ export const creativeGroups = [
   ] },
 ].map((group) => ({
   ...group,
-  images: group.images.map(([title, path]) => [title, `${import.meta.env.BASE_URL}${path.startsWith('/') ? path.slice(1) : path}`]),
+  images: group.images.map(([title, path]) => {
+    const cleanPath = path.replace(/^\/+/, '')
+    const optimizedPath = /\.(png|jpe?g)$/i.test(cleanPath)
+      ? `optimized/${cleanPath.replace(/\.(png|jpe?g)$/i, '.webp')}`
+      : cleanPath
+    return [title, `${import.meta.env.BASE_URL}${optimizedPath}`]
+  }),
 }))
