@@ -1,7 +1,7 @@
 export const creativeCategories = [
   { id: 'branding', number: '01', title: 'Branding & Graphic Design', description: '品牌識別、Logo、主視覺、海報與平面設計。' },
   { id: 'social', number: '02', title: 'Social Media & Content Design', description: '社群貼文、教學圖卡、互動內容與數位宣傳素材。' },
-  { id: 'illustration', number: '03', title: 'Illustration & Digital Art', description: '插畫、貼圖、數位繪圖與個人創作。' },
+  { id: 'illustration', number: '03', title: 'Illustration & Drawing', description: '插畫、貼圖、手繪、數位繪圖與個人創作。' },
   { id: 'experiments', number: '04', title: 'Creative Experiments', description: '攝影、3D、印刷與服裝排版等視覺實驗。' },
 ]
 
@@ -58,7 +58,7 @@ export const creativeGroups = [
   { id: 'client-illustrations', category: 'illustration', title: '客戶關懷插畫', description: '擔任業務期間繪製的客戶關懷插畫，透過手繪圖像與簡短訊息，向客戶傳遞日常問候與關心，作為維繫客戶關係及日常互動的一種方式。', images: [
     ['插畫 01', '/平面相關/保險/IMG_0324.PNG'], ['插畫 02', '/平面相關/保險/IMG_0534.PNG'], ['插畫 03', '/平面相關/保險/IMG_0900.PNG'], ['插畫 04', '/平面相關/保險/IMG_0904.PNG'], ['插畫 05', '/平面相關/保險/IMG_6538.PNG'], ['插畫 06', '/平面相關/保險/有氧.PNG'], ['插畫 07', '/平面相關/保險/D155C63F-492B-4CA1-9B6C-717560394034.png'],
   ] },
-  { id: 'personal-digital-art', category: 'illustration', title: '個人數位繪圖', description: '收錄個人數位繪畫與主題創作，包含人物、角色、生活題材及不同形式的繪圖練習，呈現個人創作風格與繪畫探索。', images: [
+  { id: 'personal-digital-art', category: 'illustration', title: '個人繪圖創作', description: '收錄個人手繪與數位繪圖作品，包含人物、角色、生活題材及不同形式的繪圖練習，呈現不同媒材的創作風格與繪畫探索。', images: [
     ['Sia', '/繪圖/IMG_0892.PNG'], ['Shawn Mendes', '/繪圖/IMG_0910.jpg'], ['eye', '/繪圖/IMG_0911.PNG'], ['01', '/繪圖/IMG_0915.PNG'], ['02', '/繪圖/IMG_1404.PNG'], ['03', '/繪圖/IMG_1405.PNG'], ['04', '/繪圖/IMG_1548.PNG'], ['05', '/繪圖/IMG_1549.PNG'], ['Luna', '/繪圖/Luna.PNG'],
     ['角色設定', '/繪圖/未命名的作品(2).PNG'], ['角色設定02', '/繪圖/未命名的作品.PNG'],
     ['場地圭介', '/繪圖/未命名的作品(4).PNG'], ['我們', '/繪圖/未命名的作品(5).PNG'], ['安妮亞', '/繪圖/未命名的作品(6).PNG'], ['鵝肉麵生日圖', '/繪圖/未命名的作品(7).PNG'], ['Henry & Luna', '/繪圖/未命名的作品(9).PNG'], ['襪子', '/繪圖/未命名的作品(12).PNG'], ['萬聖節', '/繪圖/未命名的作品(15).PNG'], ['派蒙', '/繪圖/未命名的作品(16).PNG'],

@@ -276,7 +276,7 @@ function CreativeCategoryPage() {
   const category = creativeCategories.find(item => item.id === categoryId)
   const groups = creativeGroups.filter(group => group.category === categoryId)
   if (!category) return <PageIntro eyebrow="CREATIVE WORKS" title="Category not found." />
-  return <><div className="case-breadcrumb section-wrap"><Link to="/creative-works">Creative Works</Link><span>/</span><span>{category.title}</span></div><PageIntro eyebrow={`${category.number} / CREATIVE CATEGORY`} title={category.title} subtitle={category.description} /><section className="content-section section-wrap"><div className="creative-group-grid">{groups.map((group, index) => { const preview = group.images.find(([, src]) => /\.(png|jpe?g|webp|gif)$/i.test(src))?.[1]; return <Link className="creative-group-card" to={`/creative-works/${category.id}/${group.id}`} key={group.id} data-no-lightbox>{<div className="creative-group-image">{preview ? <img src={preview} alt="" loading="lazy" decoding="async"/> : <span>CREATIVE WORKS</span>}</div>}<div className="creative-group-copy"><span>{String(index + 1).padStart(2, '0')} / {String(group.images.length).padStart(2, '0')} ITEMS</span><h2>{group.title}</h2><p>{group.description}</p><b>View collection ↗</b></div></Link> })}</div></section><section className="content-section section-wrap case-back"><Link className="text-link" to="/creative-works">← 返回 Creative Works</Link></section></>
+  return <><div className="case-breadcrumb section-wrap"><Link to="/creative-works">Creative Works</Link><span>/</span><span>{category.title}</span></div><PageIntro eyebrow={`${category.number} / CREATIVE CATEGORY`} title={category.title} subtitle={category.description} /><section className="content-section section-wrap"><div className="creative-group-grid">{groups.map((group, index) => { const preview = group.images.find(([, src]) => /\.(png|jpe?g|webp|gif)$/i.test(src))?.[1]; return <Link className="creative-group-card" to={`/creative-works/${category.id}/${group.id}`} key={group.id} data-no-lightbox>{<div className="creative-group-image">{preview ? <img src={preview.replace('/optimized/', '/thumbnails/')} alt="" loading="lazy" decoding="async"/> : <span>CREATIVE WORKS</span>}</div>}<div className="creative-group-copy"><span>{String(index + 1).padStart(2, '0')} / {String(group.images.length).padStart(2, '0')} ITEMS</span><h2>{group.title}</h2><p>{group.description}</p><b>View collection ↗</b></div></Link> })}</div></section><section className="content-section section-wrap case-back"><Link className="text-link" to="/creative-works">← 返回 Creative Works</Link></section></>
 }
 
 function CreativeGroupPage() {
@@ -384,7 +384,7 @@ function AppLayout() {
       if (!image || image.closest('[data-no-lightbox]')) return
       event.preventDefault()
       event.stopPropagation()
-      setPreviewImage({ src: image.currentSrc || image.src, alt: image.alt || '圖片預覽' })
+      setPreviewImage({ src: image.dataset.fullSrc || image.currentSrc || image.src, alt: image.alt || '圖片預覽' })
     }
     document.addEventListener('click', handleImageClick, true)
     return () => document.removeEventListener('click', handleImageClick, true)
